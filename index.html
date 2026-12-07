@@ -967,10 +967,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 .pill.diff{background:#ffe9ee;color:#d2143a}
 .pill.eq{background:#eef0f4;color:var(--muted)}
 tr.d td{background:#fff8f9}
-.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.checks li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink2);font-size:14px}
-.checks b{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:var(--ink)}
-@media (max-width:860px){.checks{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="block">
 <h2>고정 상태에서 닫힘과 펼침의 차이</h2>
@@ -1285,47 +1281,6 @@ tr.d td{background:#fff8f9}
 </div>
 </section>
 
-<section class="block">
-<h2>놓치기 쉬운 값</h2>
-<ul class="checks">
-<li><b>그림자는 고정 영역 전체에</b>배너가 아니라 존 헤더와 배너 영역을 합친 흰 영역에 겁니다. 닫힘은 1겹, 펼침은 2겹입니다.</li>
-<li><b>고정 영역 배경은 흰색</b>펼침 카드의 그라데이션 끝이 투명입니다. 흰 배경(<code>#FFFFFF</code>)이 없으면 밑의 리스트가 비칩니다.</li>
-<li><b>배너 위 간격 0 → 2</b>스크롤 전에는 존 헤더 바로 아래에 붙고, 고정되면 2만큼 떨어집니다.</li>
-<li><b>닫힘 배너 좌우 안쪽 여백 16 → 14</b>스크롤 전 2줄 배너는 16, 고정된 1줄 배너는 14입니다. 배너 바깥 좌우 여백 16은 그대로입니다.</li>
-<li><b>파란색이 3가지</b>완전보장 <code>#0052E0</code>, '30km 무료'와 '적립' <code>#0069FF</code>, + 아이콘 <code>#3393FF</code>.</li>
-<li><b>1줄 배너 안 간격</b>방패와 글자 3, 보장과 혜택 14, 혜택끼리 5, +와 글자 2, 내용과 ? 아이콘 12.</li>
-</ul>
-</section>
-
-<style>
-.css-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.css-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
-.css-card.wide{grid-column:1/-1}
-.css-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
-.css-head b{font-size:14px;font-weight:600;color:var(--ink2)}
-.css-card.after .css-head b{color:#0052e0}
-.copy{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
-.copy:hover{border-color:#c9d0dc}
-pre{margin:0;padding:12px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);tab-size:2}
-pre .ln{display:block;padding:0 14px;white-space:pre}
-pre .chg{background:#eaf4ff;box-shadow:inset 3px 0 0 #0078ff}
-pre .cm{color:#7a8494}
-.legend{display:flex;align-items:center;gap:8px;margin:-10px 0 0;color:var(--muted);font-size:14px}
-.legend i{flex:none;width:14px;height:14px;border-radius:3px;background:#eaf4ff;box-shadow:inset 3px 0 0 #0078ff}
-@media (max-width:860px){.css-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="block">
-<h2>CSS</h2>
-<p class="legend"><i></i>스크롤 후에 달라지는 줄</p>
-<div class="css-grid">
-<div class="css-card"><div class="css-head"><b>스크롤 전 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 58px;</span><span class="ln">  padding: 8px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln">.banner .title {  <span class="cm">/* 완전보장이 포함된 가격이에요 */</span></span><span class="ln">  font: 600 14px/22px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln">.banner .sub {  <span class="cm">/* 사고 나도 0원 · 주행 30km 무료 · 크레딧 적립 */</span></span><span class="ln">  font: 500 12px/18px Pretendard;</span><span class="ln">  color: #354153;</span><span class="ln">}</span></code></pre></div>
-<div class="css-card after"><div class="css-head"><b>스크롤 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 36 = 88 */</span></span><span class="ln chg">  position: sticky; top: 0;</span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 5px rgba(56,57,60,.1);</span><span class="ln chg">}</span><span class="ln">.banner {</span><span class="ln chg">  margin: 2px 16px 6px;</span><span class="ln chg">  height: 28px;</span><span class="ln chg">  padding: 4px 14px;</span><span class="ln chg">  border-radius: 8px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln chg">.banner .main {  <span class="cm">/* 완전보장 포함가 */</span></span><span class="ln chg">  font: 600 13px/20px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln chg">.banner .extra {  <span class="cm">/* + 주행 30km 무료 + 크레딧 적립 */</span></span><span class="ln chg">  font: 600 12px/18px Pretendard;</span><span class="ln chg">  color: #354153;  <span class="cm">/* &#x27;30km 무료&#x27;, &#x27;적립&#x27;만 #0069FF */</span></span><span class="ln">}</span><span class="ln chg">.banner .plus { width: 10px; color: #3393FF; }</span></code></pre></div>
-<div class="css-card"><div class="css-head"><b>스크롤 전 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner.open {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
-<div class="css-card after"><div class="css-head"><b>스크롤 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 170 = 222 */</span></span><span class="ln chg">  position: sticky; top: 0;  <span class="cm">/* 리스트 위를 덮음 */</span></span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 8px rgba(56,57,60,.04),</span><span class="ln chg">              0 4px 30px rgba(56,57,60,.2);</span><span class="ln chg">}</span><span class="ln">.banner.open {</span><span class="ln chg">  margin: 2px 16px 12px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
-<div class="css-card wide"><div class="css-head"><b>전환 (가이드에 없어 프로토타입에서 정한 값)</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner { transition: height .24s cubic-bezier(.2,.8,.2,1), border-radius .24s ease; }</span><span class="ln">.sticky { transition: box-shadow .24s ease; }</span><span class="ln">.banner &gt; * { transition: opacity .12s ease-out; }  <span class="cm">/* 내용 교차: 사라짐 .12s, 나타남 .18s */</span></span></code></pre></div>
-</div>
-</section>
-
 <style>
 .fs{width:375px;background:#fff;color:#141a24;--s:1}
 .fs svg,.fs img{flex:none;display:block}
@@ -1389,6 +1344,35 @@ pre .cm{color:#7a8494}
 <li>화면 폭 360에서는 기본 글자 크기에서도 2줄이 됩니다. 375에서 한 줄 여유가 2뿐이라 그렇습니다(피그마 글자 폭으로 계산한 값).</li>
 </ul>
 <div class="css-grid"><div class="css-card wide"><div class="css-head"><b>스크롤 · 닫힘 줄바꿈</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner {</span><span class="ln">  min-height: 28px;  <span class="cm">/* height 고정 대신 */</span></span><span class="ln">  padding: 4px 14px;</span><span class="ln">  align-items: center;  <span class="cm">/* ? 아이콘 세로 가운데 */</span></span><span class="ln">}</span><span class="ln">.banner .content {  <span class="cm">/* 보장 + 혜택 묶음 */</span></span><span class="ln">  display: flex; flex-wrap: wrap;</span><span class="ln">  column-gap: 14px; row-gap: 2px;</span><span class="ln">}</span><span class="ln">.banner .main,</span><span class="ln">.banner .extras { white-space: nowrap; }  <span class="cm">/* 묶음 안에서는 줄바꿈 없음 */</span></span><span class="ln">.banner .extras { display: flex; column-gap: 5px; }  <span class="cm">/* 넘치면 묶음째 둘째 줄로 */</span></span></code></pre></div></div>
+</div>
+</section>
+
+<style>
+.css-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.css-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.css-card.wide{grid-column:1/-1}
+.css-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+.css-head b{font-size:14px;font-weight:600;color:var(--ink2)}
+.css-card.after .css-head b{color:#0052e0}
+.copy{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+.copy:hover{border-color:#c9d0dc}
+pre{margin:0;padding:12px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);tab-size:2}
+pre .ln{display:block;padding:0 14px;white-space:pre}
+pre .chg{background:#eaf4ff;box-shadow:inset 3px 0 0 #0078ff}
+pre .cm{color:#7a8494}
+.legend{display:flex;align-items:center;gap:8px;margin:-10px 0 0;color:var(--muted);font-size:14px}
+.legend i{flex:none;width:14px;height:14px;border-radius:3px;background:#eaf4ff;box-shadow:inset 3px 0 0 #0078ff}
+@media (max-width:860px){.css-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="block">
+<h2>CSS</h2>
+<p class="legend"><i></i>스크롤 후에 달라지는 줄</p>
+<div class="css-grid">
+<div class="css-card"><div class="css-head"><b>스크롤 전 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 58px;</span><span class="ln">  padding: 8px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln">.banner .title {  <span class="cm">/* 완전보장이 포함된 가격이에요 */</span></span><span class="ln">  font: 600 14px/22px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln">.banner .sub {  <span class="cm">/* 사고 나도 0원 · 주행 30km 무료 · 크레딧 적립 */</span></span><span class="ln">  font: 500 12px/18px Pretendard;</span><span class="ln">  color: #354153;</span><span class="ln">}</span></code></pre></div>
+<div class="css-card after"><div class="css-head"><b>스크롤 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 36 = 88 */</span></span><span class="ln chg">  position: sticky; top: 0;</span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 5px rgba(56,57,60,.1);</span><span class="ln chg">}</span><span class="ln">.banner {</span><span class="ln chg">  margin: 2px 16px 6px;</span><span class="ln chg">  height: 28px;</span><span class="ln chg">  padding: 4px 14px;</span><span class="ln chg">  border-radius: 8px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln chg">.banner .main {  <span class="cm">/* 완전보장 포함가 */</span></span><span class="ln chg">  font: 600 13px/20px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln chg">.banner .extra {  <span class="cm">/* + 주행 30km 무료 + 크레딧 적립 */</span></span><span class="ln chg">  font: 600 12px/18px Pretendard;</span><span class="ln chg">  color: #354153;  <span class="cm">/* &#x27;30km 무료&#x27;, &#x27;적립&#x27;만 #0069FF */</span></span><span class="ln">}</span><span class="ln chg">.banner .plus { width: 10px; color: #3393FF; }</span></code></pre></div>
+<div class="css-card"><div class="css-head"><b>스크롤 전 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner.open {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
+<div class="css-card after"><div class="css-head"><b>스크롤 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 170 = 222 */</span></span><span class="ln chg">  position: sticky; top: 0;  <span class="cm">/* 리스트 위를 덮음 */</span></span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 8px rgba(56,57,60,.04),</span><span class="ln chg">              0 4px 30px rgba(56,57,60,.2);</span><span class="ln chg">}</span><span class="ln">.banner.open {</span><span class="ln chg">  margin: 2px 16px 12px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
+<div class="css-card wide"><div class="css-head"><b>전환 (가이드에 없어 프로토타입에서 정한 값)</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner { transition: height .24s cubic-bezier(.2,.8,.2,1), border-radius .24s ease; }</span><span class="ln">.sticky { transition: box-shadow .24s ease; }</span><span class="ln">.banner &gt; * { transition: opacity .12s ease-out; }  <span class="cm">/* 내용 교차: 사라짐 .12s, 나타남 .18s */</span></span></code></pre></div>
 </div>
 </section>
 
