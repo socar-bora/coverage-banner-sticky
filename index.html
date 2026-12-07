@@ -92,16 +92,10 @@ button{font:inherit;color:inherit}
 .phone .pin{position:absolute;top:52px;left:0;right:0;background:#fff;padding:2px 16px 6px;box-shadow:0 4px 5px rgba(56,57,60,.1),0 4px 5px rgba(56,57,60,0);clip-path:inset(0 -40px -80px -40px);opacity:0;pointer-events:none;transition:opacity .12s ease-out,box-shadow .24s ease,padding-bottom .24s ease}
 .phone.is-compact .pin{opacity:1;pointer-events:auto}
 .phone.is-open .pin{padding-bottom:12px;box-shadow:0 4px 8px rgba(56,57,60,.04),0 4px 30px rgba(56,57,60,.2)}
-.phone .pin-card{position:relative;overflow:hidden;height:28px;border-radius:8px;background-color:#ebf5ff;transition:height .24s cubic-bezier(.2,.8,.2,1),border-radius .24s ease,background-color .24s ease}
-.phone.is-open .pin-card{height:156px;border-radius:12px;background-color:rgba(235,245,255,0)}
-.phone .pin-line{position:absolute;top:0;left:0;right:0;width:100%;height:28px;display:flex;align-items:center;gap:12px;padding:4px 14px;transition:opacity .12s ease-out}
-.phone.is-open .pin-line{opacity:0;pointer-events:none}
-.phone .pin-left{flex:1;min-width:0;display:flex;align-items:center;gap:14px;white-space:nowrap}
-.phone .pin-main{display:flex;align-items:center;gap:3px;font-size:13px;line-height:20px;font-weight:600;color:#354153}
-.phone .pin-main em{color:#0052e0}
-.phone .pin-extras{display:flex;align-items:center;gap:5px;font-size:12px;line-height:18px;font-weight:600;color:#354153}
-.phone .pin-extras>span{display:flex;align-items:center;gap:2px}
-.phone .pin-extras em{color:#0069ff}
+.phone .pin-card{position:relative;overflow:hidden;height:58px;border-radius:12px;background-color:#ebf5ff;transition:height .24s cubic-bezier(.2,.8,.2,1),background-color .24s ease}
+.phone.is-open .pin-card{height:156px;background-color:rgba(235,245,255,0)}
+.phone .pin .pin-line{position:absolute;top:0;left:0;right:0;height:58px;border-radius:0;background:none;transition:opacity .12s ease-out}
+.phone.is-open .pin .pin-line{opacity:0;pointer-events:none}
 .phone .pin-open{position:absolute;top:0;left:0;right:0;opacity:0;pointer-events:none;transition:opacity .18s ease-out}
 .phone.is-open .pin-open{opacity:1;pointer-events:auto}
 .phone:not(.is-compact) .pin *{pointer-events:none}
@@ -163,10 +157,10 @@ button{font:inherit;color:inherit}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -294,9 +288,9 @@ button{font:inherit;color:inherit}
 <h2>상태 4가지</h2>
 <p class="hint">왼쪽 화면을 스크롤하거나 배너를 눌러 보세요. 아래 항목을 누르면 그 상태로 바뀝니다.</p>
 <ul class="states">
-<li><button type="button" data-go="s1" aria-pressed="true"><b>스크롤 전 · 닫힘</b><span>2줄 배너, 높이 58</span></button></li>
+<li><button type="button" data-go="s1" aria-pressed="true"><b>스크롤 전 · 닫힘</b><span>배너 높이 58</span></button></li>
 <li><button type="button" data-go="s2" aria-pressed="false"><b>스크롤 전 · 펼침</b><span>높이 156, 리스트를 아래로 밀어냄</span></button></li>
-<li><button type="button" data-go="s3" aria-pressed="false"><b>스크롤 · 닫힘</b><span>존 헤더와 1줄 배너가 상단 고정, 높이 88</span></button></li>
+<li><button type="button" data-go="s3" aria-pressed="false"><b>스크롤 · 닫힘</b><span>존 헤더와 배너가 상단 고정, 높이 118. 배너는 스크롤 전과 같음</span></button></li>
 <li><button type="button" data-go="s4" aria-pressed="false"><b>스크롤 · 펼침</b><span>리스트 위를 덮음, 높이 222</span></button></li>
 </ul>
 </div>
@@ -304,9 +298,8 @@ button{font:inherit;color:inherit}
 <h2>동작</h2>
 <ol class="rules">
 <li>스크롤 전에 배너를 누르면 펼쳐지고, 제목 줄을 누르면 접힙니다.</li>
-<li>스크롤해서 존 헤더(지하 주차장)가 시트 상단에 닿으면 헤더가 고정됩니다.</li>
-<li>2줄 배너가 헤더 밑으로 올라가 36px만 남으면 1줄 배너로 바뀝니다.</li>
-<li>고정된 1줄 배너를 누르면 리스트 위로 펼쳐집니다. 리스트 위치는 그대로입니다.</li>
+<li>스크롤해서 존 헤더(지하 주차장)가 시트 상단에 닿으면 헤더와 배너가 함께 고정됩니다. 배너 모양은 스크롤 전과 같습니다.</li>
+<li>고정된 배너를 누르면 리스트 위로 펼쳐집니다. 리스트 위치는 그대로입니다.</li>
 <li>고정 상태의 펼침은 제목 줄을 누르거나 스크롤하면 닫힙니다.</li>
 <li>맨 위로 돌아오면 스크롤 전 상태로 돌아갑니다. 스크롤 전에 펼쳐 둔 배너는 펼친 채로 남습니다.</li>
 </ol>
@@ -362,10 +355,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -506,10 +499,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -638,17 +631,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 <thead><tr><th>항목</th><th>스크롤 전</th><th class="to">스크롤</th></tr></thead>
 <tbody>
 <tr><th>위치</th><td>리스트와 함께 스크롤</td><td class="to">존 헤더와 함께 상단 고정</td></tr>
-<tr><th>배너 높이</th><td>58 (2줄)</td><td class="to">28 (1줄)</td></tr>
-<tr><th>문구</th><td>완전보장이 포함된 가격이에요</td><td class="to">완전보장 포함가</td></tr>
-<tr><th>혜택 표기</th><td>사고 나도 0원 · 주행 30km 무료 · 크레딧 적립</td><td class="to">+ 주행 30km 무료 + 크레딧 적립<br>'30km 무료'는 <code>#0069FF</code></td></tr>
-<tr><th>글자</th><td>제목 14/22 SemiBold, 혜택 12/18 Medium</td><td class="to">보장 13/20 SemiBold, 혜택 12/18 SemiBold</td></tr>
-<tr><th>모서리</th><td>12</td><td class="to">8</td></tr>
-<tr><th>안쪽 여백</th><td>위아래 8 · 좌우 16</td><td class="to">위아래 4 · 좌우 14</td></tr>
 <tr><th>배너 위·아래 간격</th><td>위 0 · 아래 16</td><td class="to">위 2 · 아래 6</td></tr>
 <tr><th>그림자</th><td>없음</td><td class="to"><code>0 4px 5px rgba(56,57,60,.1)</code></td></tr>
 </tbody>
 </table>
 </div>
+<p class="same">배너 자체는 같습니다. 높이 58, 모서리 12, 안쪽 여백 위아래 8 · 좌우 16, 문구와 글자.</p>
 </div>
 
 <div class="cmp">
@@ -671,10 +659,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -815,10 +803,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -990,10 +978,10 @@ tr.d td{background:#fff8f9}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -1116,7 +1104,7 @@ tr.d td{background:#fff8f9}
 </div>
 </div>
 </div></div></div>
-<i class="mk" style="top:53px;height:2px"><b>위 2</b></i><i class="mk" style="top:83px;height:6px"><b>아래 6</b></i><i class="mk sh" style="top:89px;height:0"><b style="top:16px">그림자 1겹</b></i></div><figcaption>스크롤 · 닫힘 (고정 영역 88)</figcaption></figure>
+<i class="mk" style="top:53px;height:2px"><b>위 2</b></i><i class="mk" style="top:113px;height:6px"><b>아래 6</b></i><i class="mk sh" style="top:119px;height:0"><b style="top:16px">그림자 1겹</b></i></div><figcaption>스크롤 · 닫힘 (고정 영역 118)</figcaption></figure>
 <figure class="shot"><div class="measure"><div class="crop" style="height:300px"><div style="transform:translateY(-128px)"><div class="phone is-compact is-open" data-state="s4" role="img" aria-label="스크롤, 배너 펼침">
 <div class="map"><span class="back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" stroke="#141a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <div class="sheet">
@@ -1134,10 +1122,10 @@ tr.d td{background:#fff8f9}
 <div class="zone-row"><span class="zone-name">지하 주차장</span><span class="zone-more">자세히</span></div>
 <div class="pin">
 <div class="pin-card">
-<button type="button" class="pin-line" aria-label="보장·혜택 안내 펼치기">
-<span class="pin-left">
-<span class="pin-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="pin-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
+<button type="button" class="closed pin-line" aria-label="보장·혜택 안내 펼치기">
+<span class="closed-text">
+<span class="closed-title"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em>이 포함된 가격이에요</span></span>
+<span class="closed-sub">사고 나도 0원<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>주행 30km 무료<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="1" fill="#99A1B1"/></svg>크레딧 적립</span>
 </span>
 <i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
 </button>
@@ -1266,81 +1254,19 @@ tr.d td{background:#fff8f9}
 <table>
 <thead><tr><th>항목</th><th>스크롤 · 닫힘</th><th>스크롤 · 펼침</th><th></th></tr></thead>
 <tbody>
+<tr class="d"><th>배너 높이</th><td>58</td><td>156</td><td><span class="pill diff">다름</span></td></tr>
 <tr class="d"><th>그림자</th><td><code>0 4px 5px rgba(56,57,60,.1)</code></td><td><code>0 4px 8px rgba(56,57,60,.04)</code><br><code>0 4px 30px rgba(56,57,60,.2)</code></td><td><span class="pill diff">다름</span></td></tr>
 <tr class="d"><th>배너 아래 여백</th><td>6</td><td>12</td><td><span class="pill diff">다름</span></td></tr>
 <tr><th>배너 위 여백</th><td>2</td><td>2</td><td><span class="pill eq">같음</span></td></tr>
-<tr class="d"><th>고정 영역 높이</th><td>88 = 52 + 2 + 28 + 6</td><td>222 = 52 + 2 + 156 + 12</td><td><span class="pill diff">다름</span></td></tr>
-<tr class="d"><th>배너 모서리</th><td>8</td><td>12</td><td><span class="pill diff">다름</span></td></tr>
-<tr class="d"><th>배너 안쪽 여백</th><td>위아래 4 · 좌우 14</td><td>위 14 · 좌우 14 · 아래 16</td><td><span class="pill diff">다름</span></td></tr>
+<tr class="d"><th>고정 영역 높이</th><td>118 = 52 + 2 + 58 + 6</td><td>222 = 52 + 2 + 156 + 12</td><td><span class="pill diff">다름</span></td></tr>
+<tr><th>배너 모서리</th><td>12</td><td>12</td><td><span class="pill eq">같음</span></td></tr>
+<tr class="d"><th>배너 안쪽 여백</th><td>위아래 8 · 좌우 16</td><td>위 14 · 좌우 14 · 아래 16</td><td><span class="pill diff">다름</span></td></tr>
 <tr class="d"><th>배너 배경</th><td><code>#EBF5FF</code></td><td>그라데이션 <code>#F2F3F8</code> → 투명</td><td><span class="pill diff">다름</span></td></tr>
 <tr class="d"><th>오른쪽 아이콘</th><td>? 18</td><td>∧ 14</td><td><span class="pill diff">다름</span></td></tr>
 <tr><th>고정 영역 배경 · 좌우 여백</th><td><code>#FFFFFF</code> · 16</td><td><code>#FFFFFF</code> · 16</td><td><span class="pill eq">같음</span></td></tr>
 </tbody>
 </table>
 </div>
-</div>
-</section>
-
-<style>
-.fs{width:375px;background:#fff;color:#141a24;--s:1}
-.fs svg,.fs img{flex:none;display:block}
-.fs em{font-style:normal}
-.fs-top{padding-top:6px;box-shadow:0 4px 5px rgba(56,57,60,.1)}
-.fs-zone{display:flex;align-items:center;gap:16px;padding:10px 16px}
-.fs-zone b{flex:1;min-width:0;font-size:calc(16px*var(--s));line-height:calc(24px*var(--s));font-weight:600;color:#354153}
-.fs-zone span{padding:2px 0;font-size:calc(14px*var(--s));line-height:calc(22px*var(--s));color:#697383}
-.fs-area{padding:2px 16px 6px}
-.fs-banner{display:flex;align-items:center;gap:12px;min-height:28px;padding:4px 14px;border-radius:8px;background:#ebf5ff}
-.fs-content{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:2px}
-.fs.one .fs-content{flex-wrap:nowrap}
-.fs-main{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:calc(13px*var(--s));line-height:calc(20px*var(--s));font-weight:600;color:#354153}
-.fs-main em{color:#0052e0}
-.fs-extras{display:flex;align-items:center;column-gap:5px;white-space:nowrap;font-size:calc(12px*var(--s));line-height:calc(18px*var(--s));font-weight:600;color:#354153}
-.fs-extras>span{display:flex;align-items:center;gap:2px}
-.fs-extras em{color:#0069ff}
-.fs .ic20{flex:none;width:20px;height:20px;display:flex;align-items:center;justify-content:center}
-.fs-pad{height:32px}
-.crop.auto{height:auto}
-</style>
-<section class="block">
-<h2>글자를 키웠을 때 줄바꿈</h2>
-<p class="hint">스크롤 · 닫힘 배너가 한 줄에 안 들어갈 때입니다.</p>
-<div class="cmp">
-<div class="shots top">
-<figure class="shot"><div class="crop auto"><div class="fs one" style="--s:1">
-<div class="fs-top">
-<div class="fs-zone"><b>지하 주차장</b><span>자세히</span></div>
-<div class="fs-area"><div class="fs-banner">
-<div class="fs-content">
-<span class="fs-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="fs-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
-</div>
-<i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
-</div></div>
-</div>
-<div class="fs-pad"></div>
-</div></div><figcaption>기본</figcaption></figure>
-<span class="arrow" aria-hidden="true">→</span>
-<figure class="shot after"><div style="position:relative"><div class="crop auto"><div class="fs " style="--s:1.3">
-<div class="fs-top">
-<div class="fs-zone"><b>지하 주차장</b><span>자세히</span></div>
-<div class="fs-area"><div class="fs-banner">
-<div class="fs-content">
-<span class="fs-main"><img src="img/shield.png" alt="" width="18" height="18"><span><em>완전보장</em> 포함가</span></span>
-<span class="fs-extras"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>주행 <em>30km 무료</em></span></span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M4.4583 5.54232L4.4583 8.75065C4.4583 9.04981 4.70081 9.29232 4.99997 9.29232C5.29912 9.29232 5.54164 9.04981 5.54164 8.75065L5.54164 5.54232H8.74998C9.04913 5.54232 9.29165 5.29981 9.29165 5.00065C9.29165 4.7015 9.04913 4.45898 8.74998 4.45898H5.54164L5.54164 1.25065C5.54164 0.951497 5.29912 0.708984 4.99997 0.708984C4.70081 0.708984 4.4583 0.951497 4.4583 1.25065L4.4583 4.45898H1.24998C0.950825 4.45898 0.708313 4.7015 0.708313 5.00065C0.708313 5.29981 0.950825 5.54232 1.24998 5.54232H4.4583Z" fill="#3393FF"/></svg><span>크레딧 적립</span></span></span>
-</div>
-<i class="ic20"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15.525C12.6037 15.525 15.525 12.6037 15.525 9C15.525 5.39634 12.6037 2.475 9 2.475C5.39634 2.475 2.475 5.39634 2.475 9C2.475 12.6037 5.39634 15.525 9 15.525ZM9 16.875C13.3492 16.875 16.875 13.3492 16.875 9C16.875 4.65076 13.3492 1.125 9 1.125C4.65076 1.125 1.125 4.65076 1.125 9C1.125 13.3492 4.65076 16.875 9 16.875Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M6.46873 7.45234C6.2564 6.10203 7.17891 4.83525 8.52923 4.62292L8.74167 4.58952C10.2102 4.3586 11.5488 5.467 11.5957 6.95281C11.6245 7.86235 11.1837 8.72282 10.4288 9.23091L10.231 9.36404C9.9454 9.55623 9.7656 9.87042 9.74458 10.214C9.72182 10.5861 9.40172 10.8693 9.02962 10.8465C8.65753 10.8237 8.37434 10.5036 8.3971 10.1316C8.44378 9.36859 8.84305 8.67085 9.47721 8.24406L9.67503 8.11093C10.0447 7.86215 10.2605 7.44083 10.2464 6.99548C10.2251 6.32129 9.61771 5.81835 8.95138 5.92313L8.73893 5.95654C8.12515 6.05305 7.70583 6.62886 7.80234 7.24263C7.86025 7.6109 7.60865 7.95638 7.24039 8.01429C6.87212 8.0722 6.52663 7.82061 6.46873 7.45234Z" fill-rule="evenodd" clip-rule="evenodd" fill="#637080"/><path d="M10.0082 12.2201C10.0591 12.7146 9.6996 13.1567 9.20515 13.2076C8.71071 13.2585 8.26861 12.899 8.21769 12.4045C8.16677 11.9101 8.52631 11.468 9.02075 11.4171C9.51519 11.3662 9.9573 11.7257 10.0082 12.2201Z" fill="#637080"/></svg></i>
-</div></div>
-</div>
-<div class="fs-pad"></div>
-</div></div><i class="mk" style="left:314px;width:12px;top:61.6px;height:59.4px"><b style="left:50%;top:calc(100% + 12px);transform:translate(-50%,-50%)">12</b></i></div><figcaption>글자 확대</figcaption></figure>
-</div>
-<ul class="notes">
-<li>우측 ? 아이콘과 간격 12를 유지하며 줄바꿈합니다.</li>
-<li>넘치는 혜택 묶음(+ 주행 30km 무료 + 크레딧 적립)이 통째로 둘째 줄로 내려갑니다.</li>
-<li>배너 높이는 최소 28, 위아래 여백 4, 줄 사이 2입니다.</li>
-</ul>
-<div class="css-grid"><div class="css-card wide"><div class="css-head"><b>스크롤 · 닫힘 줄바꿈</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner {</span><span class="ln">  display: flex; align-items: center;</span><span class="ln">  gap: 12px;  <span class="cm">/* 내용과 ? 아이콘 사이 */</span></span><span class="ln">  min-height: 28px;</span><span class="ln">  padding: 4px 14px;</span><span class="ln">}</span><span class="ln">.banner .content {</span><span class="ln">  flex: 1;</span><span class="ln">  display: flex; flex-wrap: wrap;</span><span class="ln">  column-gap: 14px; row-gap: 2px;</span><span class="ln">}</span><span class="ln">.banner .main, .banner .extras { white-space: nowrap; }</span></code></pre></div></div>
 </div>
 </section>
 
@@ -1366,20 +1292,19 @@ pre .cm{color:#7a8494}
 <p class="legend"><i></i>스크롤 후에 달라지는 줄</p>
 <div class="css-grid">
 <div class="css-card"><div class="css-head"><b>스크롤 전 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 58px;</span><span class="ln">  padding: 8px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln">.banner .title {  <span class="cm">/* 완전보장이 포함된 가격이에요 */</span></span><span class="ln">  font: 600 14px/22px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln">.banner .sub {  <span class="cm">/* 사고 나도 0원 · 주행 30km 무료 · 크레딧 적립 */</span></span><span class="ln">  font: 500 12px/18px Pretendard;</span><span class="ln">  color: #354153;</span><span class="ln">}</span></code></pre></div>
-<div class="css-card after"><div class="css-head"><b>스크롤 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 36 = 88 */</span></span><span class="ln chg">  position: sticky; top: 0;</span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 5px rgba(56,57,60,.1);</span><span class="ln chg">}</span><span class="ln">.banner {</span><span class="ln chg">  margin: 2px 16px 6px;</span><span class="ln chg">  height: 28px;</span><span class="ln chg">  padding: 4px 14px;</span><span class="ln chg">  border-radius: 8px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln chg">.banner .main {  <span class="cm">/* 완전보장 포함가 */</span></span><span class="ln chg">  font: 600 13px/20px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln chg">.banner .extra {  <span class="cm">/* + 주행 30km 무료 + 크레딧 적립 */</span></span><span class="ln chg">  font: 600 12px/18px Pretendard;</span><span class="ln chg">  color: #354153;  <span class="cm">/* &#x27;30km 무료&#x27;만 #0069FF */</span></span><span class="ln">}</span><span class="ln chg">.banner .plus { width: 10px; color: #3393FF; }</span></code></pre></div>
+<div class="css-card after"><div class="css-head"><b>스크롤 · 닫힘</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 66 = 118 */</span></span><span class="ln chg">  position: sticky; top: 0;</span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 5px rgba(56,57,60,.1);</span><span class="ln chg">}</span><span class="ln">.banner {</span><span class="ln chg">  margin: 2px 16px 6px;</span><span class="ln">  height: 58px;</span><span class="ln">  padding: 8px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: #EBF5FF;</span><span class="ln">}</span><span class="ln">.banner .title {  <span class="cm">/* 완전보장이 포함된 가격이에요 */</span></span><span class="ln">  font: 600 14px/22px Pretendard;</span><span class="ln">  color: #354153;  <span class="cm">/* &#x27;완전보장&#x27;만 #0052E0 */</span></span><span class="ln">}</span><span class="ln">.banner .sub {  <span class="cm">/* 사고 나도 0원 · 주행 30km 무료 · 크레딧 적립 */</span></span><span class="ln">  font: 500 12px/18px Pretendard;</span><span class="ln">  color: #354153;</span><span class="ln">}</span></code></pre></div>
 <div class="css-card"><div class="css-head"><b>스크롤 전 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner.open {</span><span class="ln">  margin: 0 16px 16px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
 <div class="css-card after"><div class="css-head"><b>스크롤 · 펼침</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln chg">.sticky {  <span class="cm">/* 존 헤더 52 + 배너 영역 170 = 222 */</span></span><span class="ln chg">  position: sticky; top: 0;  <span class="cm">/* 리스트 위를 덮음 */</span></span><span class="ln chg">  background: #FFFFFF;</span><span class="ln chg">  box-shadow: 0 4px 8px rgba(56,57,60,.04),</span><span class="ln chg">              0 4px 30px rgba(56,57,60,.2);</span><span class="ln chg">}</span><span class="ln">.banner.open {</span><span class="ln chg">  margin: 2px 16px 12px;</span><span class="ln">  height: 156px;</span><span class="ln">  padding: 14px 14px 16px;</span><span class="ln">  border-radius: 12px;</span><span class="ln">  background: linear-gradient(180deg, #F2F3F8 0%,</span><span class="ln">    #F2F3F8 65%, rgba(242,243,248,0) 100%);</span><span class="ln">}</span><span class="ln">.banner.open .cover {  <span class="cm">/* 완전보장 · 사고 나도 0원 */</span></span><span class="ln">  padding: 6px 8px;</span><span class="ln">  border-radius: 6px;</span><span class="ln">  background: #D6EBFF;</span><span class="ln">}</span></code></pre></div>
-<div class="css-card wide"><div class="css-head"><b>전환 (가이드에 없어 프로토타입에서 정한 값)</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner { transition: height .24s cubic-bezier(.2,.8,.2,1), border-radius .24s ease; }</span><span class="ln">.sticky { transition: box-shadow .24s ease; }</span><span class="ln">.banner &gt; * { transition: opacity .12s ease-out; }  <span class="cm">/* 내용 교차: 사라짐 .12s, 나타남 .18s */</span></span></code></pre></div>
+<div class="css-card wide"><div class="css-head"><b>전환 (가이드에 없어 프로토타입에서 정한 값)</b><button type="button" class="copy">복사</button></div><pre><code><span class="ln">.banner { transition: height .24s cubic-bezier(.2,.8,.2,1); }</span><span class="ln">.sticky { transition: box-shadow .24s ease; }</span><span class="ln">.banner &gt; * { transition: opacity .12s ease-out; }  <span class="cm">/* 내용 교차: 사라짐 .12s, 나타남 .18s */</span></span></code></pre></div>
 </div>
 </section>
 
 <section class="block">
 <h2>확인 필요</h2>
 <ul class="notes">
-<li>동작 3번의 전환 시점과 CSS의 전환 시간은 가이드에 없어 프로토타입에서 정한 값입니다.</li>
+<li>CSS의 전환 시간은 가이드에 없어 프로토타입에서 정한 값입니다.</li>
+<li>스크롤 전에 펼쳐 둔 배너도 고정될 때는 닫힌 모양이 됩니다. 가이드에 없어 프로토타입에서 정한 동작입니다.</li>
 <li>고정 상태의 펼침은 바깥을 눌러도 닫히지 않습니다. 가이드에 딤이 없어서 이렇게 두었습니다.</li>
-<li>1줄 배너의 터치 영역은 높이 28입니다. 권장 최소값 44보다 작습니다.</li>
-<li>글자를 더 키워 혜택 두 개가 한 줄에 안 들어가는 경우(3줄)는 정하지 않았습니다.</li>
 <li>실속보장, 완전면책, 적립이 없는 NOL 채널링은 이 페이지에 없습니다.</li>
 <li>지도는 단색으로 대신했고, 하단 스낵바와 홈 인디케이터는 뺐습니다.</li>
 </ul>
@@ -1390,11 +1315,11 @@ pre .cm{color:#7a8494}
 
 <script>
 (function () {
-  var HEADER_AND_LINE = 88; // 존 헤더 52 + 1줄 배너 영역 36
+  var PINNED = 118; // 존 헤더 52 + 배너 영역 66 (위 2 + 배너 58 + 아래 6)
 
   function secondCarTop(phone) {
     var cars = phone.querySelectorAll('.car');
-    return Math.max(0, cars[1].offsetTop - HEADER_AND_LINE - 18);
+    return Math.max(0, cars[1].offsetTop - PINNED - 18);
   }
 
   // 상태별 정적 화면: 스크롤 위치만 맞춘다
@@ -1409,6 +1334,8 @@ pre .cm{color:#7a8494}
   if (!live) return;
   var scroller = live.querySelector('.scroller');
   var banner = live.querySelector('.inflow');
+  var head = live.querySelector('.head');
+  function pinAt() { return Math.max(head.offsetHeight, banner.offsetTop + banner.offsetHeight - PINNED); }
   var buttons = document.querySelectorAll('[data-go]');
   var skipClose = false;
 
@@ -1420,7 +1347,7 @@ pre .cm{color:#7a8494}
   }
 
   function onScroll() {
-    var compact = scroller.scrollTop >= banner.offsetTop + banner.offsetHeight - HEADER_AND_LINE;
+    var compact = scroller.scrollTop >= pinAt();
     live.classList.toggle('is-compact', compact);
     if (skipClose) { skipClose = false; } else { live.classList.remove('is-open'); }
     mark();
@@ -1436,7 +1363,7 @@ pre .cm{color:#7a8494}
   function go(state) {
     var scrolled = state === 's3' || state === 's4';
     if (!scrolled) live.classList.toggle('inflow-open', state === 's2');
-    var top = scrolled ? Math.max(secondCarTop(live), banner.offsetTop + banner.offsetHeight - HEADER_AND_LINE) : 0;
+    var top = scrolled ? Math.max(secondCarTop(live), pinAt()) : 0;
     if (scroller.scrollTop !== top) { skipClose = true; scroller.scrollTop = top; }
     live.classList.toggle('is-compact', scrolled);
     live.classList.toggle('is-open', state === 's4');
